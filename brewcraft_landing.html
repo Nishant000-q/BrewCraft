@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrewCraft — Small-Batch Craft Brewery</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800;900&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg: #17110d;
+  --panel: #221912;
+  --panel-2: #2b2018;
+  --border: #3d2e21;
+  --text: #ecdfd0;
+  --text-dim: #a9977f;
+  --copper: #c2622f;
+  --copper-light: #e08a4e;
+  --hop: #8aa66f;
+  --cream: #f3ead9;
+  --mono: 'JetBrains Mono', monospace;
+  --display: 'Fraunces', serif;
+  --sans: 'Work Sans', sans-serif;
+}
+*{ box-sizing: border-box; }
+body{ background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; }
+::selection{ background: rgba(194,98,47,0.3); color: var(--cream); }
+
+/* ---------- Navbar ---------- */
+.navbar{ background: rgba(23,17,13,0.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.navbar-brand{ font-family: var(--display); font-weight: 800; color: var(--cream) !important; font-size: 1.3rem; letter-spacing: 0.5px; }
+.navbar-brand .dot{ color: var(--copper-light); }
+.nav-link{ font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-dim) !important; margin: 0 0.5rem; }
+.nav-link:hover{ color: var(--copper-light) !important; }
+.navbar-toggler{ border-color: var(--border); }
+.navbar-toggler:focus{ box-shadow: 0 0 0 2px rgba(194,98,47,0.3); }
+.btn-nav-cta{ font-family: var(--mono); font-size: 0.78rem; background: var(--copper); color: #1a1109; border: none; padding: 0.5rem 1.1rem; border-radius: 30px; font-weight: 600; }
+.btn-nav-cta:hover{ background: var(--copper-light); color: #1a1109; }
+
+section{ padding: 6rem 0; border-bottom: 1px solid var(--border); }
+.eyebrow{ font-family: var(--mono); color: var(--copper-light); font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.75rem; }
+.section-title{ font-family: var(--display); font-weight: 800; font-size: 2.3rem; color: var(--cream); margin-bottom: 1rem; }
+.section-title span{ color: var(--text-dim); font-weight: 600; }
+.section-sub{ color: var(--text-dim); max-width: 560px; margin-bottom: 3rem; }
+
+/* ---------- Hero ---------- */
+.hero{
+  min-height: 92vh; display: flex; align-items: center;
+  padding-top: 6rem; position: relative; overflow: hidden;
+}
+.hero::before{
+  content:''; position:absolute; inset:0; z-index:0;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(194,98,47,0.14), transparent 45%),
+    radial-gradient(circle at 10% 85%, rgba(138,166,111,0.08), transparent 40%);
+  pointer-events:none;
+}
+.hero .container{ position: relative; z-index: 1; }
+.hero-badge{
+  display:inline-flex; align-items:center; gap:0.5rem;
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--hop); border: 1px solid var(--border); padding: 0.4rem 0.9rem; border-radius: 30px;
+  margin-bottom: 1.5rem;
+}
+.hero-badge .pulse{ width:6px; height:6px; border-radius:50%; background: var(--hop); }
+.hero h1{ font-family: var(--display); font-weight: 900; font-size: clamp(2.4rem, 5.5vw, 4rem); color: var(--cream); line-height: 1.1; margin-bottom: 1.25rem; }
+.hero h1 .accent{ color: var(--copper-light); font-style: italic; }
+.hero p.lead{ color: var(--text-dim); font-size: 1.1rem; max-width: 480px; margin-bottom: 2rem; }
+.btn-brew{ font-family: var(--mono); font-size: 0.9rem; background: var(--copper); color: #1a1109; border: none; padding: 0.8rem 1.7rem; font-weight: 700; border-radius: 4px; transition: transform 0.15s ease, background 0.15s ease; }
+.btn-brew:hover{ background: var(--copper-light); transform: translateY(-2px); color:#1a1109; }
+.btn-brew-outline{ font-family: var(--mono); font-size: 0.9rem; background: transparent; color: var(--text); border: 1px solid var(--border); padding: 0.8rem 1.7rem; border-radius: 4px; }
+.btn-brew-outline:hover{ border-color: var(--copper-light); color: var(--copper-light); }
+.stat-row{ display:flex; gap: 2.5rem; margin-top: 3rem; flex-wrap: wrap; }
+.stat-row .num{ font-family: var(--display); font-weight: 800; font-size: 1.8rem; color: var(--cream); }
+.stat-row .lbl{ font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Signature visual: pour glass */
+.glass-wrap{ display:flex; justify-content:center; align-items:flex-end; height: 420px; position: relative; }
+.pint{
+  width: 190px; height: 340px; border-radius: 8px 8px 26px 26px;
+  border: 3px solid rgba(243,234,217,0.25);
+  background: linear-gradient(180deg, rgba(243,234,217,0.03), rgba(243,234,217,0.08));
+  position: relative; overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.55);
+}
+.pint .fill{
+  position: absolute; left:0; right:0; bottom:0;
+  background: linear-gradient(180deg, var(--copper-light), var(--copper));
+  height: 78%;
+  animation: pour 2.4s ease-out;
+}
+.pint .foam{
+  position:absolute; left:0; right:0; height: 34px;
+  background: var(--cream); border-radius: 4px 4px 0 0;
+  bottom: 78%;
+  animation: pour-foam 2.4s ease-out;
+}
+@keyframes pour{ from{ height: 0%; } to{ height: 78%; } }
+@keyframes pour-foam{ from{ bottom: 0%; } to{ bottom: 78%; } }
+.bubble{ position:absolute; width:5px; height:5px; background: rgba(243,234,217,0.5); border-radius:50%; animation: rise 3.5s linear infinite; }
+@keyframes rise{ from{ transform: translateY(0); opacity: 0.8; } to{ transform: translateY(-260px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce){
+  .pint .fill, .pint .foam, .bubble{ animation: none; }
+  .pint .fill{ height: 78%; } .pint .foam{ bottom: 78%; }
+}
+
+/* ---------- Features ---------- */
+.feature-card{
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  padding: 2rem; height: 100%; transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.feature-card:hover{ transform: translateY(-6px); border-color: var(--copper); }
+.feature-icon{
+  width: 48px; height: 48px; border-radius: 10px; background: rgba(194,98,47,0.14);
+  display:flex; align-items:center; justify-content:center; margin-bottom: 1.2rem;
+  color: var(--copper-light); font-size: 1.3rem; font-family: var(--display); font-weight: 800;
+}
+.feature-card h5{ font-family: var(--display); font-weight: 700; color: var(--cream); font-size: 1.15rem; margin-bottom: 0.6rem; }
+.feature-card p{ color: var(--text-dim); font-size: 0.92rem; margin-bottom: 0; }
+
+/* ---------- Pricing ---------- */
+.price-card{
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  padding: 2.2rem 1.9rem; height: 100%; display:flex; flex-direction:column;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.price-card:hover{ transform: translateY(-4px); }
+.price-card.featured{
+  background: linear-gradient(160deg, var(--panel-2), var(--panel));
+  border: 2px solid var(--copper);
+  position: relative;
+  transform: scale(1.04);
+  box-shadow: 0 24px 60px rgba(194,98,47,0.18);
+}
+.price-card.featured:hover{ transform: scale(1.04) translateY(-4px); }
+.ribbon{
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--copper); color: #1a1109; font-family: var(--mono);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  padding: 0.35rem 1rem; border-radius: 20px; white-space: nowrap;
+}
+.price-tier-name{ font-family: var(--mono); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; color: var(--hop); margin-bottom: 0.6rem; }
+.price-amount{ font-family: var(--display); font-weight: 800; font-size: 2.4rem; color: var(--cream); margin-bottom: 0.2rem; }
+.price-amount .period{ font-family: var(--sans); font-size: 0.95rem; font-weight: 400; color: var(--text-dim); }
+.price-desc{ color: var(--text-dim); font-size: 0.88rem; margin-bottom: 1.5rem; }
+.price-features{ list-style: none; padding: 0; margin: 0 0 2rem 0; flex-grow: 1; }
+.price-features li{ font-size: 0.9rem; color: var(--text); padding: 0.5rem 0; border-top: 1px solid var(--border); display:flex; gap: 0.6rem; }
+.price-features li:first-child{ border-top: none; }
+.price-features li .check{ color: var(--hop); flex-shrink: 0; }
+.price-btn{ font-family: var(--mono); font-size: 0.85rem; text-align:center; padding: 0.7rem; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.price-btn.ghost{ border: 1px solid var(--border); color: var(--text); }
+.price-btn.ghost:hover{ border-color: var(--copper-light); color: var(--copper-light); }
+.price-btn.solid{ background: var(--copper); color: #1a1109; border: none; }
+.price-btn.solid:hover{ background: var(--copper-light); color: #1a1109; }
+
+/* ---------- Contact ---------- */
+#contact{ border-bottom: none; }
+.contact-panel{ background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 2.6rem; }
+.form-control{ background: var(--panel-2); border: 1px solid var(--border); color: var(--text); padding: 0.7rem 1rem; }
+.form-control:focus{ background: var(--panel-2); color: var(--text); border-color: var(--copper); box-shadow: 0 0 0 3px rgba(194,98,47,0.18); }
+.form-label{ font-family: var(--mono); font-size: 0.75rem; color: var(--text-dim); letter-spacing: 0.5px; text-transform: uppercase; }
+.taproom-info{ display:flex; flex-direction: column; gap: 1.4rem; }
+.taproom-info .item h6{ font-family: var(--mono); font-size: 0.75rem; color: var(--copper-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.3rem; }
+.taproom-info .item p{ color: var(--text-dim); font-size: 0.92rem; margin-bottom: 0; }
+
+footer{ padding: 2rem 0; text-align: center; color: var(--text-dim); font-family: var(--mono); font-size: 0.8rem; }
+footer .accent{ color: var(--copper-light); }
+
+@media (max-width: 991px){
+  section{ padding: 4rem 0; }
+  .hero{ min-height: auto; padding-top: 7rem; padding-bottom: 3rem; }
+  .glass-wrap{ height: 300px; margin-top: 2rem; }
+  .price-card.featured{ transform: none; }
+  .price-card.featured:hover{ transform: translateY(-4px); }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg fixed-top py-3">
+  <div class="container">
+    <a class="navbar-brand" href="#home">Brew<span class="dot">Craft</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn-nav-cta" href="#pricing">Join the Club</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-badge"><span class="pulse"></span> Small-batch, brewed weekly</div>
+        <h1>Craft beer, brewed<br>with <span class="accent">patience.</span></h1>
+        <p class="lead">Small-batch ales and lagers from our taproom to your door. No shortcuts, no mass production &mdash; just beer brewed the way it should be.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="#pricing" class="btn btn-brew">See Membership Plans</a>
+          <a href="#contact" class="btn btn-brew-outline">Visit the Taproom</a>
+        </div>
+        <div class="stat-row">
+          <div><div class="num">12</div><div class="lbl">Core Brews</div></div>
+          <div><div class="num">40+</div><div class="lbl">Seasonal Releases</div></div>
+          <div><div class="num">2018</div><div class="lbl">Est.</div></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="glass-wrap">
+          <div class="pint">
+            <div class="foam"></div>
+            <div class="fill"></div>
+            <div class="bubble" style="left:30%; animation-delay:0s;"></div>
+            <div class="bubble" style="left:55%; animation-delay:0.8s;"></div>
+            <div class="bubble" style="left:70%; animation-delay:1.6s;"></div>
+            <div class="bubble" style="left:45%; animation-delay:2.3s;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <div class="container">
+    <div class="eyebrow">Why BrewCraft</div>
+    <h2 class="section-title">Brewed <span>right, every batch</span></h2>
+    <p class="section-sub">From grain to glass, every step happens in-house &mdash; small batches, real ingredients, and a taproom crew that actually brews what they pour.</p>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon">B</div>
+          <h5>Small-Batch Brewing</h5>
+          <p>Every batch is under 500 liters, brewed and tasted by hand before it ever reaches a tap.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon">S</div>
+          <h5>Seasonal Releases</h5>
+          <p>New recipes drop every season, using whatever's freshest &mdash; hops, fruit, and grain sourced locally.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon">T</div>
+          <h5>Taproom Events</h5>
+          <p>Live music, brewer's tastings, and cask nights every week &mdash; the taproom is part of the product.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon">D</div>
+          <h5>Doorstep Delivery</h5>
+          <p>Can't make it in? Core brews and seasonal releases ship cold, straight to your door.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing">
+  <div class="container">
+    <div class="eyebrow">Membership</div>
+    <h2 class="section-title">Pick your <span>pour</span></h2>
+    <p class="section-sub">Join the club and get first access to seasonal drops, taproom discounts, and beer delivered on your schedule.</p>
+    <div class="row g-4 justify-content-center align-items-stretch">
+
+      <div class="col-md-6 col-lg-4">
+        <div class="price-card">
+          <div class="price-tier-name">Tasting</div>
+          <div class="price-amount">₹499 <span class="period">/ month</span></div>
+          <div class="price-desc">For the casual drinker who wants a taste of what's new.</div>
+          <ul class="price-features">
+            <li><span class="check">✓</span> 4 cans per month</li>
+            <li><span class="check">✓</span> Access to core lineup only</li>
+            <li><span class="check">✓</span> 10% taproom discount</li>
+          </ul>
+          <a href="#contact" class="price-btn ghost">Start Tasting</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="price-card featured">
+          <div class="ribbon">Most Popular</div>
+          <div class="price-tier-name">Growler Club</div>
+          <div class="price-amount">₹999 <span class="period">/ month</span></div>
+          <div class="price-desc">For regulars who want first dibs on every seasonal release.</div>
+          <ul class="price-features">
+            <li><span class="check">✓</span> 8 cans + 1 growler fill / month</li>
+            <li><span class="check">✓</span> Early access to seasonal drops</li>
+            <li><span class="check">✓</span> 20% taproom discount</li>
+            <li><span class="check">✓</span> Free entry to tasting events</li>
+          </ul>
+          <a href="#contact" class="price-btn solid">Join Growler Club</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="price-card">
+          <div class="price-tier-name">Founder's Cask</div>
+          <div class="price-amount">₹1999 <span class="period">/ month</span></div>
+          <div class="price-desc">For serious enthusiasts &mdash; the full BrewCraft experience.</div>
+          <ul class="price-features">
+            <li><span class="check">✓</span> 16 cans + 2 growler fills / month</li>
+            <li><span class="check">✓</span> Named cask release, once a year</li>
+            <li><span class="check">✓</span> 30% taproom discount</li>
+            <li><span class="check">✓</span> Private tasting with the brewer</li>
+          </ul>
+          <a href="#contact" class="price-btn ghost">Go Founder's</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="container">
+    <div class="eyebrow">Visit Us</div>
+    <h2 class="section-title">Come find <span>the taproom</span></h2>
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="contact-panel">
+          <form>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" placeholder="Your name">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" placeholder="you@example.com">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" rows="4" placeholder="Questions, group bookings, or just say hi"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-brew mt-3">Send Message</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="contact-panel h-100">
+          <div class="taproom-info">
+            <div class="item">
+              <h6>Taproom Hours</h6>
+              <p>Tue &mdash; Sun, 4pm to midnight. Closed Mondays for brewing.</p>
+            </div>
+            <div class="item">
+              <h6>Location</h6>
+              <p>Sector 18, Noida, Uttar Pradesh</p>
+            </div>
+            <div class="item">
+              <h6>Email</h6>
+              <p>ankeshyadav7475@gmail.com</p>
+            </div>
+            <div class="item">
+              <h6>Phone</h6>
+              <p>+91-8949283252</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  BrewCraft <span class="accent">&mdash;</span> Brewed with HTML5, CSS3 &amp; Bootstrap 5
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.querySelector('#contact form').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('This form has no backend yet. Wire it up with Formspree or a small serverless function before this goes live.');
+  });
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      const nav = document.getElementById('navMenu');
+      if (nav.classList.contains('show')) new bootstrap.Collapse(nav).hide();
+    });
+  });
+</script>
+</body>
+</html>
